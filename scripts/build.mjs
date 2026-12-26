@@ -43,6 +43,14 @@ const v = createHash('sha256').update(css + js).digest('hex').slice(0, 8);
 await writeFile(out + 'style.css', css); await writeFile(out + 'app.js', js);
 for (const f of ['og.jpg', 'icon.svg', 'icon-180.png']) if (existsSync(root + 'src/' + f)) await cp(root + 'src/' + f, out + f);
 
+// data/closed がある間は、公開用には「準備中」だけを書き出す（中身を見るときは OPEN=1 npm run build）
+if (existsSync(root + 'data/closed') && !process.env.OPEN) {
+  await rm(out, { recursive: true, force: true }); await mkdir(out);
+  const wait = '<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>準備中</title><body style="margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#0b1411;color:#e4f3e3;font:22px/2 serif"><p>ただいま準備中です。</p></body></html>';
+  await writeFile(out + 'index.html', wait); await writeFile(out + '404.html', wait);
+  console.log('準備中ページだけを書き出しました'); process.exit(0);
+}
+
 const yt = (e, s = 0) => `https://www.youtube.com/watch?v=${e.id}${s ? `&t=${s}s` : ''}`;
 const play = (e, s = 0) => `href="${h(yt(e, s))}" data-v="${e.id}" data-s="${s}" data-t="${h(`#${e.n} ${e.name}`)}"`;
 const img = (e, up, o = {}) => `<img src="${up}p/${e.n}${o.s ? '-s' : ''}.webp" alt="${o.deco ? '' : h(e.name + 'さんの収録中の写真')}" width="506" height="710"${o.eager ? '' : ' loading="lazy"'} decoding="async"${o.vt ? ` style="view-transition-name:who"` : ''}>`;

@@ -1,7 +1,7 @@
 name: 更新して公開
 
 # 出演者の掲載確認が済むまで、自動の更新と公開を止めている（2026-12-27）
-# 再開: リポジトリを Public に戻し、Pages の Source を GitHub Actions にして、下の # を外す
+# 再開: data/closed を消し、リポジトリを Public に戻し、Pages の Source を GitHub Actions にして、下の # を外す
 on:
   # push:
   #   branches: [main]
