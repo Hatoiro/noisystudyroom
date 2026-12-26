@@ -23,6 +23,7 @@ concurrency:
 
 jobs:
   site:
+    if: false # 出演者の確認が終わるまで休止中。再開するときは、この1行を消す
     runs-on: ubuntu-latest
     environment:
       name: github-pages
