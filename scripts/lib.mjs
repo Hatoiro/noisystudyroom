@@ -18,7 +18,7 @@ export function parseDesc(desc = '') {
     const line = raw.trim();
     const c = line.match(/^((?:\d{1,2}:)?\d{1,2}:\d{2})[\s　]*(\S.*)$/);
     if (c) { body = false; chapters.push({ t: c[1].replace(/^0(\d:)/, '$1'), s: secs(c[1]), q: c[2].trim() }); continue; }
-    if (/^(【?目次|-{4,})/.test(line)) body = false;
+    if (/^(【?目次|Timestamps|Chapters|-{4,})/i.test(line)) body = false;
     if (body && line && !/https?:\/\//.test(line) && !/^[*＊]/.test(line)) intro.push(line);
   }
   const sp = desc.match(/https:\/\/open\.spotify\.com\/episode\/\w+/);
