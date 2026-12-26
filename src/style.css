@@ -76,7 +76,7 @@ li:last-child .row{border-bottom:1px solid var(--line)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,36px)}
 .trio a{text-decoration:none}.trio div{overflow:hidden}
 .trio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;transition:scale .7s}.trio a:hover img{scale:1.03}
-.trio .lab{margin:16px 0 2px}
+.trio .lab{margin:16px 0 2px}.again{margin-top:36px}.again[hidden]{display:none}
 
 /* 人物ページ */
 .top{padding:18px var(--pad);display:flex;justify-content:space-between;align-items:center;gap:16px}

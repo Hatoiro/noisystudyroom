@@ -76,7 +76,7 @@ ${body}
 
 const now = eps[0];
 const LIT = [4, 8, 10, 13, 14, 20]; // はじめに灯っている席
-const firsts = edits['はじめての3人'].map((n) => eps.find((e) => e.n === n)).filter(Boolean);
+const firsts = eps.slice(1, 4); // スクリプトが動かないときの3人。ふだんは app.js が訪れるたびに選び直す
 const row = (e, i) => `<li><a class="row${i === 1 ? ' cur' : ''}" href="${e.n}/" data-img="p/${e.n}.webp" data-alt="${h(e.name)}さんの収録中の写真" data-intro="${h(e.short)}"><small>${e.n}</small><b>${h(e.name)}</b><span>${h(e.lab)}</span></a></li>`;
 
 await writeFile(out + 'index.html', page({ up: '', path: '', title: '騒がしい自習室', desc: ABOUT + '毎週月曜更新。', og: SITE + 'og.jpg', body: `
@@ -89,7 +89,7 @@ await writeFile(out + 'index.html', page({ up: '', path: '', title: '騒がし�
 <section class="say"><div class="in"><h2><s>私語厳禁</s><span class="now">人生の話、大歓迎。</span></h2><p>${ABOUT}<b>毎週月曜更新。</b></p></div></section>
 <section class="week"><div class="in"><figure><a href="${now.n}/">${img(now, '')}</a></figure><div><h2>今週の席</h2><p class="meta">第${now.n}回　${now.day}</p><h3><a href="${now.n}/">${h(now.name)}</a></h3><p class="lab">${h(now.lab)}</p><p>${h(now.short)}</p>${qlist(now, now.qs)}<div class="act"><a class="bt on" ${play(now)}>この回を聴く</a><a class="bt" href="${now.n}/">${h(now.name)}さんのページ</a></div></div></div></section>
 <section class="all" id="list"><div class="in"><h2>席についた人たち</h2><div><ol>${eps.map(row).join('')}</ol><div class="peek" aria-hidden="true">${img(eps[1] || now, '')}<p>${h((eps[1] || now).short)}</p></div></div></div></section>
-<section class="first"><div class="in"><h2>はじめての方は、この${firsts.length}人から</h2><div class="trio">${firsts.map((e) => `<a href="${e.n}/"><div>${img(e, '')}</div><p class="lab">${h(e.lab)}</p><p class="meta">第${e.n}回　${h(e.name)}</p></a>`).join('')}</div></div></section>
+<section class="first"><div class="in"><h2>はじめての方は、この${firsts.length}人から</h2><div class="trio" aria-live="polite">${firsts.map((e) => `<a href="${e.n}/"><div>${img(e, '')}</div><p class="lab">${h(e.lab)}</p><p class="meta">第${e.n}回　${h(e.name)}</p></a>`).join('')}</div><button class="bt again" type="button" hidden>別の3人に会う</button></div></section>
 </main>` }));
 
 for (const [i, e] of eps.entries()) {

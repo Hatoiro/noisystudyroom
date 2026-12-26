@@ -1,6 +1,6 @@
 // YouTube の RSS から新しい回を取り込む。
 // 触るのは data/episodes.json と photos/ だけ。手で直した data/edits.json は上書きしない。
-import { readFile, writeFile, access } from 'node:fs/promises';
+import { readFile, writeFile, access, rm } from 'node:fs/promises';
 import sharp from 'sharp';
 import { parseFeed, parseTitle } from './lib.mjs';
 
@@ -54,6 +54,13 @@ async function photo(ep) {
 
 async function main() {
   const eps = JSON.parse(await readFile(FILE, 'utf8'));
+  // hidden の回は写真も消し、取り直さない
+  const edits = JSON.parse(await readFile(new URL('data/edits.json', root), 'utf8'))['回'];
+  const hidden = (n) => edits[n]?.hidden === true;
+  for (const e of eps) {
+    if (hidden(e.n)) await rm(new URL(`photos/${e.n}.jpg`, root), { force: true });
+    else await photo(e).catch((x) => console.warn('::warning::' + x.message));
+  }
   let feed;
   try {
     feed = parseFeed(await (await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL}`)).text());
@@ -68,7 +75,7 @@ async function main() {
     const t = parseTitle(v.title);
     if (!t) { console.log('番号のない動画なので見送り: ' + v.title); continue; }
     const next = { n: t.n, id: v.id, title: v.title, date: v.date, desc: v.desc };
-    try { await photo(next); } catch (e) { console.warn('::warning::' + e.message); continue; }
+    try { if (!hidden(t.n)) await photo(next); } catch (e) { console.warn('::warning::' + e.message); continue; }
     const i = eps.findIndex((e) => e.n === t.n);
     if (i < 0) { eps.push(next); console.log('新しい回: ' + v.title); }
     else eps[i] = { ...next, desc: v.desc || eps[i].desc };

@@ -39,6 +39,29 @@ if (peek) {
   rows.forEach((r) => ['pointerenter', 'focus'].forEach((e) => r.addEventListener(e, () => show(r))));
 }
 
+// はじめての3人：訪れるたびに、今週の人以外から3人を選ぶ
+const trio = document.querySelector('.trio');
+if (trio) {
+  const pool = [...document.querySelectorAll('.row')].slice(1), cards = [...trio.children];
+  let last = [];
+  const deal = () => {
+    let from = pool.filter((r) => !last.includes(r));
+    if (from.length < cards.length) from = [...pool];
+    last = cards.map((c) => {
+      const r = from.splice(Math.floor(Math.random() * from.length), 1)[0];
+      const [no, name, lab] = r.children, img = c.querySelector('img'), [p1, p2] = c.querySelectorAll('p');
+      c.href = r.getAttribute('href'); img.src = r.dataset.img; img.alt = r.dataset.alt;
+      p1.textContent = lab.textContent; p2.textContent = `第${no.textContent}回　${name.textContent}`;
+      return r;
+    });
+  };
+  if (pool.length > cards.length) {
+    deal();
+    const again = document.querySelector('.again');
+    again.hidden = false; again.addEventListener('click', deal);
+  }
+}
+
 // 見出しを押すと、その場面から小窓で再生（スクリプトが無ければ YouTube が開く）
 const pl = document.querySelector('.pl');
 const close = () => { pl.hidden = true; pl.querySelector('iframe')?.remove(); document.querySelectorAll('.now[data-v]').forEach((a) => a.classList.remove('now')); };
