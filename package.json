@@ -1,0 +1,15 @@
+{
+  "name": "noisystudyroom",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update": "node scripts/update.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/lib.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/shippori-mincho": "^6.0.0",
+    "@fontsource/zen-kaku-gothic-new": "^6.0.0",
+    "sharp": "^0.35.0"
+  }
+}
